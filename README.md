@@ -1,9 +1,28 @@
-# SAP Credit Check
+# Customer Udhaar & Credit Manager
 
-Check how a proposed order changes credit exposure and available headroom.
+A lightweight, offline retail tool for reviewing customer credit accounts. Calculate closing udhaar after new credit and received payments, compare balances with customer credit limits, and review a portfolio total.
 
-Download or clone this repository, open `index.html` in your browser, select a tool and choose **Run analysis**. Change the sample inputs to try another scenario.
+## Run locally
 
-The example starts with PKR 400,000 exposure. Adding a PKR 130,000 order exceeds the PKR 500,000 limit by PKR 30,000. An order of PKR 100,000 fits exactly.
+Clone or download this repository and open `index.html` in a modern browser. No build step, server, account or external dependency is required.
 
-Adapted from [Operations Lab](https://github.com/shajeersheikh/operations-lab). Uses simplified rules and synthetic data. Apache License 2.0.
+## Account input format
+
+Enter one customer per line, with five comma-separated values:
+
+`Customer name, credit limit, current udhaar, new udhaar, payment received`
+
+Example:
+
+```text
+Ahmed,10000,3500,1200,500
+Bilal,15000,9000,2000,1000
+```
+
+Closing udhaar = current udhaar - payment received + new udhaar. Available credit = credit limit - closing udhaar. Accounts above their credit limit are flagged for review.
+
+## Scope and limitations
+
+This is a planning calculator, not a full customer database, accounting ledger or point-of-sale system. Data is processed in the browser and is not saved. Export, persistent customer records, authentication, audit history and multi-user access are not included.
+
+Adapted from [Operations Lab](https://github.com/shajeersheikh/operations-lab). Uses simplified calculations and sample data. Apache License 2.0.
