@@ -1,28 +1,70 @@
+<div align="center">
+
 # Customer Udhaar & Credit Manager
 
-A lightweight, offline retail tool for reviewing customer credit accounts. Calculate closing udhaar after new credit and received payments, compare balances with customer credit limits, and review a portfolio total.
+**A lightweight way to review customer credit balances and available limits.**
+
+![License](https://img.shields.io/badge/License-Apache--2.0-34d399?style=for-the-badge)
+![Runtime](https://img.shields.io/badge/Runtime-Browser-111827?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-Synthetic-0f766e?style=for-the-badge)
+
+</div>
+
+---
+
+## Overview
+
+This offline browser tool helps review customer credit accounts by calculating closing udhaar after new credit sales and received payments, comparing balances with credit limits, and summarising the portfolio.
 
 ## Run locally
 
-Clone or download this repository and open `index.html` in a modern browser. No build step, server, account or external dependency is required.
+```bash
+git clone https://github.com/shajeersheikh/customer-udhaar-manager.git
+cd customer-udhaar-manager
+```
 
-## Account input format
+Open `index.html` in a modern browser. No build step, package installation, account, or external connection is required.
 
-Enter one customer per line, with five comma-separated values:
+## Input format
 
-`Customer name, credit limit, current udhaar, new udhaar, payment received`
+Enter one customer per line using five comma-separated values:
 
-Example:
+```text
+Customer name, credit limit, current udhaar, new udhaar, payment received
+```
+
+Example using fictional names and amounts:
 
 ```text
 Ahmed,10000,3500,1200,500
 Bilal,15000,9000,2000,1000
 ```
 
-Closing udhaar = current udhaar - payment received + new udhaar. Available credit = credit limit - closing udhaar. Accounts above their credit limit are flagged for review.
+## Calculation logic
+
+```text
+Closing udhaar = Current udhaar - Payment received + New udhaar
+Available credit = Credit limit - Closing udhaar
+```
+
+Accounts above their credit limit are flagged for review.
 
 ## Scope and limitations
 
-This is a planning calculator, not a full customer database, accounting ledger or point-of-sale system. Data is processed in the browser and is not saved. Export, persistent customer records, authentication, audit history and multi-user access are not included.
+- Uses browser-side calculations and synthetic examples.
+- Does not save customer data or maintain a persistent customer ledger.
+- Does not provide authentication, audit history, multi-user access, or payment collection.
+- This is a planning utility, not a full accounting, ERP, or point-of-sale system.
+- Do not enter real customer names, phone numbers, or confidential financial information.
 
-Adapted from [Operations Lab](https://github.com/shajeersheikh/operations-lab). Uses simplified calculations and sample data. Apache License 2.0.
+## Related work
+
+Part of the [Operations Lab](https://github.com/shajeersheikh/operations-lab) project family.
+
+## Feedback
+
+Open an issue with synthetic inputs, expected balances, and the observed output.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE).
