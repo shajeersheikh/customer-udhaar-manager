@@ -2,7 +2,7 @@
 
 # Customer Udhaar & Credit Manager
 
-**A lightweight way to review customer credit balances and available limits.**
+**A browser-based customer credit and udhaar toolkit for balance checks, credit limits, and overdue aging analysis.**
 
 ![License](https://img.shields.io/badge/License-Apache--2.0-34d399?style=for-the-badge)
 ![Runtime](https://img.shields.io/badge/Runtime-Browser-111827?style=for-the-badge)
