@@ -38,6 +38,45 @@ const projects = [{
     rows.push(["PORTFOLIO TOTAL",money(totalLimit),money(totalOpening),money(totalNew),money(totalPaid),money(totalClosing),money(totalAvailable),""]);
     return {headers:["Customer","Credit limit","Opening udhaar","New udhaar","Payment","Closing udhaar","Available credit","Status"],rows};
   }
-}];
+},
+{
+  id:"udhaar-aging",
+  group:"Customer accounts",
+  title:"Udhaar Aging Analyzer",
+  description:"Group outstanding customer balances into overdue buckets so a shop can prioritize follow-up using anonymized account data.",
+  fields:[
+    area("balances","Outstanding customer rows",
+      "Ahmed,4200,12\nBilal,7800,38\nSana,2500,74\nUsman,1100,105",
+      "One customer per line: customer label, outstanding balance (PKR), days overdue. Use anonymized labels; do not paste real customer identifiers.")
+  ],
+  run({balances}){
+    const lines=balances.trim().split(/\r?\n/).filter(line=>line.trim());
+    if(!lines.length) throw Error("Enter at least one outstanding account.");
+    const seen=new Set();
+    const accounts=lines.map((line,index)=>{
+      const fields=line.split(",").map(value=>value.trim());
+      if(fields.length!==3||fields.some(value=>value==="")) throw Error("Row "+(index+1)+": enter customer label, balance and days overdue.");
+      const [name,balanceText,daysText]=fields;
+      const key=name.toLocaleLowerCase();
+      if(seen.has(key)) throw Error("Row "+(index+1)+": customer labels must be unique.");
+      seen.add(key);
+      const balance=Number(balanceText),days=Number(daysText);
+      if(!Number.isFinite(balance)||balance<0||!Number.isFinite(days)||!Number.isInteger(days)||days<0) throw Error("Row "+(index+1)+": balance must be non-negative and overdue days a non-negative whole number.");
+      const bucket=days<=30?"0–30 days":days<=60?"31–60 days":days<=90?"61–90 days":"90+ days";
+      return {name,balance,days,bucket};
+    });
+    const buckets=["0–30 days","31–60 days","61–90 days","90+ days"];
+    const total=accounts.reduce((sum,item)=>sum+item.balance,0);
+    const rows=buckets.map(bucket=>{
+      const group=accounts.filter(item=>item.bucket===bucket);
+      return [bucket,String(group.length),money(group.reduce((sum,item)=>sum+item.balance,0))];
+    });
+    const oldest=[...accounts].sort((a,b)=>b.days-a.days)[0];
+    rows.push(["TOTAL",String(accounts.length),money(total)]);
+    rows.push(["Oldest account",oldest.name,oldest.days+" days overdue"]);
+    return {headers:["Aging bucket","Accounts / customer","Outstanding (PKR)"],rows};
+  }
+}
+];
 
 if (typeof module !== "undefined") module.exports = projects;
