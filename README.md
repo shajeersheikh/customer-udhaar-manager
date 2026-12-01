@@ -14,7 +14,7 @@
 
 ## Overview
 
-This offline browser tool helps review customer credit accounts by calculating closing udhaar after new credit sales and received payments, comparing balances with credit limits, and summarising the portfolio.
+This offline browser toolkit includes a customer credit manager and an udhaar aging analyzer. Review closing balances after new credit sales and payments, compare accounts with credit limits, and group outstanding balances by overdue age to prioritize follow-up.
 
 ## Run locally
 
@@ -48,6 +48,20 @@ Available credit = Credit limit - Closing udhaar
 ```
 
 Accounts above their credit limit are flagged for review.
+
+## Udhaar aging input
+
+The aging analyzer accepts one account per line:
+
+```text
+Customer label, outstanding balance (PKR), days overdue
+Ahmed,4200,12
+Bilal,7800,38
+Sana,2500,74
+Usman,1100,105
+```
+
+It summarizes balances in 0–30, 31–60, 61–90, and 90+ day buckets and identifies the oldest account. This is a manual planning aid; it does not calculate due dates from invoices or maintain a live ledger.
 
 ## Scope and limitations
 
