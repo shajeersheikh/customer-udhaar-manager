@@ -18,7 +18,7 @@ const projects = [{
     if(!lines.length) throw Error("Enter at least one customer account.");
     const seen=new Set();
     const rows=[];
-    let totalLimit=0,totalOpening=0,totalNew=0,totalPaid=0,totalClosing=0,totalAvailable=0;
+    let overLimit=0,totalLimit=0,totalOpening=0,totalNew=0,totalPaid=0,totalClosing=0,totalAvailable=0;
     for(let i=0;i<lines.length;i++){
       const fields=lines[i].split(",").map(value=>value.trim());
       if(fields.length!==5||fields.some(value=>value==="")) throw Error("Row "+(i+1)+": enter name, limit, current udhaar, new udhaar and payment.");
@@ -29,13 +29,14 @@ const projects = [{
       const [limit,opening,newDebt,payment]=[limitText,openingText,newText,paymentText].map(Number);
       if(![limit,opening,newDebt,payment].every(value=>Number.isFinite(value)&&value>=0)) throw Error("Row "+(i+1)+": amounts must be valid non-negative numbers.");
       if(payment>opening) throw Error("Row "+(i+1)+": payment cannot exceed current udhaar.");
-      const closing=opening-payment+newDebt;
-      const available=limit-closing;
+      const cents=value=>Math.round(value*100)/100+0; // whole paisa, and never -0
+      const closing=cents(opening-payment+newDebt);
+      const available=cents(limit-closing);
       const status=available<0?"Over credit limit":"Within credit limit";
       rows.push([name,money(limit),money(opening),money(newDebt),money(payment),money(closing),money(available),status]);
-      totalLimit+=limit;totalOpening+=opening;totalNew+=newDebt;totalPaid+=payment;totalClosing+=closing;totalAvailable+=Math.max(0,available);
+      totalLimit+=limit;totalOpening+=opening;totalNew+=newDebt;totalPaid+=payment;totalClosing+=closing;totalAvailable+=available;overLimit+=available<0?1:0;
     }
-    rows.push(["PORTFOLIO TOTAL",money(totalLimit),money(totalOpening),money(totalNew),money(totalPaid),money(totalClosing),money(totalAvailable),""]);
+    rows.push(["PORTFOLIO TOTAL",money(totalLimit),money(totalOpening),money(totalNew),money(totalPaid),money(totalClosing),money(totalAvailable),overLimit?overLimit+" over limit":""]);
     return {headers:["Customer","Credit limit","Opening udhaar","New udhaar","Payment","Closing udhaar","Available credit","Status"],rows};
   }
 },
