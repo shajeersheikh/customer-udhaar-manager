@@ -49,6 +49,8 @@ Available credit = Credit limit - Closing udhaar
 
 Accounts above their credit limit are flagged for review.
 
+Payments greater than the customer's current udhaar are rejected. This calculator does not model advance deposits or wallet balances; record only payments that settle existing outstanding credit.
+
 ## Udhaar aging input
 
 The aging analyzer accepts one account per line:
